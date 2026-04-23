@@ -1,26 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS — LIGHT MODE
+═══════════════════════════════════════════ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Primary palette — Royal Purple */
+  --primary-50:  #f9f0fd;
+  --primary-100: #f1d9fa;
+  --primary-200: #e3b3f5;
+  --primary-300: #ce7eec;
+  --primary-400: #b84de0;
+  --primary-500: #7f08a0;
+  --primary-600: #6a0786;
+  --primary-700: #55056c;
+  --primary-800: #3f0451;
+  --primary-900: #2a0236;
+  --primary-950: #160120;
+
+  /* Gold accent */
+  --accent-300: #f5d67a;
+  --accent-400: #f0c33a;
+  --accent-500: #e8a800;
+  --accent-600: #c48f00;
+
+  /* Semantic — Light Mode */
+  --bg-base:        #ffffff;
+  --bg-subtle:      #faf7fc;
+  --bg-muted:       #f3ecf8;
+  --bg-emphasis:    #ede0f5;
+
+  --surface-1:      #ffffff;
+  --surface-2:      #f9f4fc;
+  --surface-3:      #f0e6f7;
+  --surface-border: #e2cff0;
+
+  --text-primary:   #1a0a24;
+  --text-secondary: #4a2d62;
+  --text-muted:     #7a5990;
+  --text-placeholder:#a888bf;
+  --text-inverse:   #ffffff;
+
+  --border-subtle:  #ecdff5;
+  --border-default: #d4b8e8;
+  --border-strong:  #a87ec8;
+
+  /* Status */
+  --success-bg: #f0faf0; --success-text: #1a6b1a; --success-border: #a3d9a3;
+  --warning-bg: #fffbeb; --warning-text: #7a4f00; --warning-border: #f5cc70;
+  --error-bg:   #fff0f0; --error-text:   #8b1a1a; --error-border:   #f5a3a3;
+  --info-bg:    #f0f4ff; --info-text:    #1a3a8b; --info-border:    #a3b8f5;
+
+  /* Shadows */
+  --shadow-sm:   0 1px 3px rgba(127,8,160,0.08);
+  --shadow-md:   0 4px 16px rgba(127,8,160,0.12);
+  --shadow-lg:   0 8px 32px rgba(127,8,160,0.18);
+  --shadow-xl:   0 16px 56px rgba(127,8,160,0.22);
+  --shadow-glow: 0 0 24px rgba(127,8,160,0.35);
+
+  /* Radius */
+  --radius-xs:   4px;
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-full: 9999px;
+
+  /* Spacing scale (base 4px) */
+  --space-1: 4px;   --space-2: 8px;   --space-3: 12px;
+  --space-4: 16px;  --space-5: 20px;  --space-6: 24px;
+  --space-8: 32px;  --space-10: 40px; --space-12: 48px;
+  --space-16: 64px; --space-20: 80px;
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'DM Mono', monospace;
+
+  /* Font sizes */
+  --text-xs:   11px; --text-sm:   13px; --text-base: 15px;
+  --text-lg:   17px; --text-xl:   20px; --text-2xl:  24px;
+  --text-3xl:  30px; --text-4xl:  38px; --text-5xl:  48px;
+  --text-6xl:  60px;
+
+  /* Transitions */
+  --transition-fast:   150ms cubic-bezier(0.4,0,0.2,1);
+  --transition-base:   250ms cubic-bezier(0.4,0,0.2,1);
+  --transition-slow:   400ms cubic-bezier(0.4,0,0.2,1);
+  --transition-bounce: 500ms cubic-bezier(0.34,1.56,0.64,1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ═══════════════════════════════════════════
+   DARK MODE OVERRIDES
+═══════════════════════════════════════════ */
+[data-theme="dark"] {
+  --bg-base:        #0d0614;
+  --bg-subtle:      #120a1a;
+  --bg-muted:       #1a1025;
+  --bg-emphasis:    #221430;
+
+  --surface-1:      #1a1025;
+  --surface-2:      #221430;
+  --surface-3:      #2e1c3e;
+  --surface-border: #3d2558;
+
+  --text-primary:   #f5eeff;
+  --text-secondary: #c9a8e8;
+  --text-muted:     #8f6aad;
+  --text-placeholder:#5a3d72;
+  --text-inverse:   #0d0614;
+
+  --border-subtle:  #2a1840;
+  --border-default: #3d2558;
+  --border-strong:  #6b3d8f;
+
+  --success-bg: #0a1f0a; --success-text: #7dd87d; --success-border: #2a5c2a;
+  --warning-bg: #1f1800; --warning-text: #f0c840; --warning-border: #5c4a00;
+  --error-bg:   #1f0a0a; --error-text:   #f08080; --error-border:   #5c2a2a;
+  --info-bg:    #0a0f1f; --info-text:    #80a0f0; --info-border:    #2a3a5c;
+
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md:   0 4px 16px rgba(0,0,0,0.5);
+  --shadow-lg:   0 8px 32px rgba(0,0,0,0.6);
+  --shadow-xl:   0 16px 56px rgba(0,0,0,0.7);
+  --shadow-glow: 0 0 32px rgba(180,80,230,0.4);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ═══════════════════════════════════════════
+   TAILWIND v4 THEME TOKENS
+═══════════════════════════════════════════ */
+@theme {
+  /* Colors */
+  --color-primary-50:  #f9f0fd;
+  --color-primary-100: #f1d9fa;
+  --color-primary-200: #e3b3f5;
+  --color-primary-300: #ce7eec;
+  --color-primary-400: #b84de0;
+  --color-primary-500: #7f08a0;
+  --color-primary-600: #6a0786;
+  --color-primary-700: #55056c;
+  --color-primary-800: #3f0451;
+  --color-primary-900: #2a0236;
+  --color-primary-950: #160120;
+
+  --color-accent-300: #f5d67a;
+  --color-accent-400: #f0c33a;
+  --color-accent-500: #e8a800;
+  --color-accent-600: #c48f00;
+
+  /* Font families */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'DM Mono', monospace;
+
+  /* Border radius */
+  --radius-xs:   4px;
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-brand-sm:   0 1px 3px rgba(127,8,160,0.08);
+  --shadow-brand-md:   0 4px 16px rgba(127,8,160,0.12);
+  --shadow-brand-lg:   0 8px 32px rgba(127,8,160,0.18);
+  --shadow-brand-glow: 0 0 24px rgba(127,8,160,0.35);
 }
+
+/* ═══════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--text-primary);
+  background: var(--bg-base);
+  line-height: 1.6;
+  transition: background var(--transition-slow), color var(--transition-slow);
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--primary-500);
+  outline-offset: 2px;
 }
