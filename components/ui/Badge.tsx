@@ -7,19 +7,19 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const variantStyles: Record<Variant, string> = {
-  primary: 'bg-primary-100 text-primary-700 border border-primary-200 dark:bg-[rgba(127,8,160,0.2)] dark:text-primary-300 dark:border-[rgba(127,8,160,0.4)]',
-  gold:    'bg-[#fff8e0] text-[#7a5800] border border-[#f5cc70] dark:bg-[rgba(232,168,0,0.15)] dark:text-[#f0c840] dark:border-[rgba(232,168,0,0.35)]',
-  success: 'bg-[var(--success-bg)] text-[var(--success-text)] border border-[var(--success-border)]',
-  warning: 'bg-[var(--warning-bg)] text-[var(--warning-text)] border border-[var(--warning-border)]',
-  error:   'bg-[var(--error-bg)] text-[var(--error-text)] border border-[var(--error-border)]',
-  neutral: 'bg-[var(--surface-3)] text-[var(--text-muted)] border border-[var(--border-default)]',
+  primary: 'bg-primary-50 text-primary-600 border border-primary-200',
+  gold:    'bg-amber-50 text-amber-700 border border-amber-200',
+  success: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+  warning: 'bg-yellow-50 text-yellow-700 border border-yellow-200',
+  error:   'bg-rose-50 text-rose-600 border border-rose-200',
+  neutral: 'bg-[var(--surface-sunken)] text-[var(--text-muted)] border border-[var(--border-default)]',
 }
 
 export function Badge({ variant = 'primary', className = '', children, ...props }: BadgeProps) {
   return (
     <span
       className={[
-        'inline-flex items-center gap-[5px] text-[11px] font-semibold px-[10px] py-[3px] rounded-full tracking-[0.04em]',
+        'inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full tracking-[0.03em]',
         variantStyles[variant],
         className,
       ].join(' ')}
