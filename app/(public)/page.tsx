@@ -1,10 +1,26 @@
-export default function HomePage() {
+import { HeroBanner } from '@/components/home/HeroBanner'
+import { StatsSection } from '@/components/home/StatsSection'
+import { PrincipalMessage } from '@/components/home/PrincipalMessage'
+import { LatestNews } from '@/components/home/LatestNews'
+import { UpcomingEvents } from '@/components/home/UpcomingEvents'
+import { getLatestNewsPosts, getUpcomingEvents, getSiteSettings } from '@/lib/directus'
+
+export const revalidate = 3600
+
+export default async function HomePage() {
+  const [settings, posts, events] = await Promise.all([
+    getSiteSettings(),
+    getLatestNewsPosts(3),
+    getUpcomingEvents(3),
+  ])
+
   return (
-    <div className="max-w-[1100px] mx-auto px-6 py-20">
-      <h1 className="font-[var(--font-display)] text-[38px] font-bold text-[var(--text-primary)]">
-        Home
-      </h1>
-      <p className="mt-4 text-[var(--text-secondary)]">Coming soon.</p>
-    </div>
+    <>
+      <HeroBanner />
+      <StatsSection />
+      <PrincipalMessage settings={settings} />
+      <LatestNews posts={posts} />
+      <UpcomingEvents events={events} />
+    </>
   )
 }
